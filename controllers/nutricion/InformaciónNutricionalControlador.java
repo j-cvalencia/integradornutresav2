@@ -1,6 +1,6 @@
 package com.sazon.nutricion.controllers;
 
-import com.sazon.nutricion.models.InformaciónNutricional;
+import com.example.NutreAppBack2.models.nutricion.InformacionNutricional;
 import com.sazon.nutricion.services.InformaciónNutricionalServicio;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -26,26 +26,25 @@ public class InformaciónNutricionalControlador {
     private InformaciónNutricionalServicio servicio;
 
     @PostMapping
-    public ResponseEntity<InformaciónNutricional> guardar(
-            // ACORDAR CON JOSÉ BOTERO: el id que llega aquí es el de un Alérgeno suyo (tipo UUID)
+    public ResponseEntity<InformacionNutricional> guardar(
             @RequestParam(value = "idAlergeno", required = false) UUID idAlérgeno,
-            @RequestBody InformaciónNutricional datos) {
+            @RequestBody InformacionNutricional datos) {
         return ResponseEntity.status(HttpStatus.CREATED).body(servicio.guardar(idAlérgeno, datos));
     }
 
     @GetMapping
-    public ResponseEntity<List<InformaciónNutricional>> buscarTodos() {
+    public ResponseEntity<List<InformacionNutricional>> buscarTodos() {
         return ResponseEntity.ok(servicio.buscarTodos());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<InformaciónNutricional> buscarPorId(@PathVariable("id") UUID id) {
+    public ResponseEntity<InformacionNutricional> buscarPorId(@PathVariable("id") UUID id) {
         return ResponseEntity.ok(servicio.buscarPorId(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<InformaciónNutricional> modificar(@PathVariable("id") UUID id,
-                                                            @RequestBody InformaciónNutricional datos) {
+    public ResponseEntity<InformacionNutricional> modificar(@PathVariable("id") UUID id,
+            @RequestBody InformacionNutricional datos) {
         return ResponseEntity.ok(servicio.modificar(id, datos));
     }
 
@@ -56,17 +55,17 @@ public class InformaciónNutricionalControlador {
     }
 
     @GetMapping("/buscar/producto")
-    public ResponseEntity<InformaciónNutricional> buscarPorIdProducto(@RequestParam("idProducto") UUID idProducto) {
+    public ResponseEntity<InformacionNutricional> buscarPorIdProducto(@RequestParam("idProducto") UUID idProducto) {
         return ResponseEntity.of(servicio.buscarPorIdProducto(idProducto));
     }
 
     @GetMapping("/buscar/calorias")
-    public ResponseEntity<List<InformaciónNutricional>> buscarPorCalorías(@RequestParam("calorias") Double calorías) {
+    public ResponseEntity<List<InformacionNutricional>> buscarPorCalorías(@RequestParam("calorias") Double calorías) {
         return ResponseEntity.ok(servicio.buscarPorCaloríasLessThanEqual(calorías));
     }
 
     @GetMapping("/buscar/proteinas-g")
-    public ResponseEntity<List<InformaciónNutricional>> buscarPorProteínas(@RequestParam("gramos") Double gramos) {
+    public ResponseEntity<List<InformacionNutricional>> buscarPorProteínas(@RequestParam("gramos") Double gramos) {
         return ResponseEntity.ok(servicio.buscarPorProteínasGGreaterThanEqual(gramos));
     }
 }
