@@ -16,4 +16,6 @@ public interface IInformaciónNutricionalRepositorio extends JpaRepository<Infor
     List<InformaciónNutricional> findByCaloríasLessThanEqual(Double calorías);
 
     List<InformaciónNutricional> findByProteínasGGreaterThanEqual(Double gramos);
+
+    boolean existsByIdProducto(UUID idProducto);
 }
