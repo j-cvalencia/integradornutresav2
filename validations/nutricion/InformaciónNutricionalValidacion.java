@@ -1,7 +1,6 @@
 package com.sazon.nutricion.validations;
 
 import com.sazon.nutricion.repositories.IInformaciónNutricionalRepositorio;
-// ACORDAR CON JOSÉ BOTERO: nombre y paquete de su repositorio
 import com.sazon.nutricion.repositories.IAlérgenoRepositorio;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -17,7 +16,6 @@ public class InformaciónNutricionalValidacion {
     private IInformaciónNutricionalRepositorio informaciónRepositorio;
 
     @Autowired
-    // ACORDAR CON JOSÉ BOTERO: nombre de su repositorio
     private IAlérgenoRepositorio alérgenoRepositorio;
 
     public void validarCalorías(Double calorías) {

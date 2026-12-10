@@ -1,4 +1,4 @@
-package com.sazon.nutricion.models;
+package com.example.NutreAppBack2.models.nutricion;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Column;
@@ -14,7 +14,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "informacion_nutricional")
-public class InformaciónNutricional {
+public class InformacionNutricional {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -40,15 +40,13 @@ public class InformaciónNutricional {
 
     @ManyToOne
     @JoinColumn(name = "id_alergeno", nullable = true)
-    // ACORDAR CON JOSÉ BOTERO: en su clase Alérgeno debe usar @JsonManagedReference con este mismo value
     @JsonBackReference(value = "alergeno-informacionnutricional")
-    // ACORDAR CON JOSÉ BOTERO: su clase se llama Alérgeno y su lista usa @OneToMany(mappedBy = "alérgeno")
-    private Alérgeno alérgeno;
+    private Alergeno alergeno;
 
-    public InformaciónNutricional() {
+    public InformacionNutricional() {
     }
 
-    public InformaciónNutricional(Double calorías, Double proteínasG, Double carbohidratosG,
+    public InformacionNutricional(Double calorías, Double proteínasG, Double carbohidratosG,
                                   Double grasasG, Double sodioMg, UUID idProducto) {
         this.calorías = calorías;
         this.proteínasG = proteínasG;
@@ -114,13 +112,11 @@ public class InformaciónNutricional {
         this.idProducto = idProducto;
     }
 
-    // ACORDAR CON JOSÉ BOTERO: nombre de la clase Alérgeno
-    public Alérgeno getAlérgeno() {
-        return alérgeno;
+    public Alergeno getAlergeno() {
+        return alergeno;
     }
 
-    // ACORDAR CON JOSÉ BOTERO: nombre de la clase Alérgeno
-    public void setAlérgeno(Alérgeno alérgeno) {
-        this.alérgeno = alérgeno;
+    public void setAlergeno(Alergeno alergeno) {
+        this.alergeno = alergeno;
     }
 }
