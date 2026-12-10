@@ -1,9 +1,7 @@
 package com.sazon.nutricion.services;
 
-// ACORDAR CON JOSÉ BOTERO: nombre y paquete de su clase y su repositorio
-import com.sazon.nutricion.models.Alérgeno;
-import com.sazon.nutricion.models.InformaciónNutricional;
-// ACORDAR CON JOSÉ BOTERO: nombre y paquete de su repositorio
+import com.example.NutreAppBack2.models.nutricion.Alergeno;
+import com.example.NutreAppBack2.models.nutricion.InformacionNutricional;
 import com.sazon.nutricion.repositories.IAlérgenoRepositorio;
 import com.sazon.nutricion.repositories.IInformaciónNutricionalRepositorio;
 import com.sazon.nutricion.validations.InformaciónNutricionalValidacion;
@@ -26,37 +24,35 @@ public class InformaciónNutricionalServicio {
     private InformaciónNutricionalValidacion validacion;
 
     @Autowired
-    // ACORDAR CON JOSÉ BOTERO: nombre de su repositorio
     private IAlérgenoRepositorio alérgenoRepositorio;
 
-    public InformaciónNutricional guardar(UUID idAlérgeno, InformaciónNutricional datos) {
+    public InformacionNutricional guardar(UUID idAlérgeno, InformacionNutricional datos) {
         validacion.validarCalorías(datos.getCalorías());
         validacion.validarSodioMg(datos.getSodioMg());
         validacion.validarProductoSinTabla(datos.getIdProducto(), idAlérgeno);
 
-        // ACORDAR CON JOSÉ BOTERO: nombre de la clase Alérgeno
-        Alérgeno alérgeno = null;
+        Alergeno alergeno = null;
         if (idAlérgeno != null) {
-            alérgeno = alérgenoRepositorio.findById(idAlérgeno).get();
+            alergeno = alérgenoRepositorio.findById(idAlérgeno).get();
         }
 
         datos.setId(null);
-        datos.setAlérgeno(alérgeno);
+        datos.setAlergeno(alergeno);
         return repositorio.save(datos);
     }
 
-    public InformaciónNutricional buscarPorId(UUID id) {
+    public InformacionNutricional buscarPorId(UUID id) {
         return repositorio.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
                         "No existe información nutricional con id " + id));
     }
 
-    public List<InformaciónNutricional> buscarTodos() {
+    public List<InformacionNutricional> buscarTodos() {
         return repositorio.findAll();
     }
 
-    public InformaciónNutricional modificar(UUID id, InformaciónNutricional datos) {
-        InformaciónNutricional existente = buscarPorId(id);
+    public InformacionNutricional modificar(UUID id, InformacionNutricional datos) {
+        InformacionNutricional existente = buscarPorId(id);
 
         validacion.validarCalorías(datos.getCalorías());
         validacion.validarSodioMg(datos.getSodioMg());
@@ -71,20 +67,20 @@ public class InformaciónNutricionalServicio {
     }
 
     public boolean eliminar(UUID id) {
-        InformaciónNutricional existente = buscarPorId(id);
+        InformacionNutricional existente = buscarPorId(id);
         repositorio.delete(existente);
         return true;
     }
 
-    public Optional<InformaciónNutricional> buscarPorIdProducto(UUID idProducto) {
+    public Optional<InformacionNutricional> buscarPorIdProducto(UUID idProducto) {
         return repositorio.findByIdProducto(idProducto);
     }
 
-    public List<InformaciónNutricional> buscarPorCaloríasLessThanEqual(Double calorías) {
+    public List<InformacionNutricional> buscarPorCaloríasLessThanEqual(Double calorías) {
         return repositorio.findByCaloríasLessThanEqual(calorías);
     }
 
-    public List<InformaciónNutricional> buscarPorProteínasGGreaterThanEqual(Double gramos) {
+    public List<InformacionNutricional> buscarPorProteínasGGreaterThanEqual(Double gramos) {
         return repositorio.findByProteínasGGreaterThanEqual(gramos);
     }
 }
