@@ -1,6 +1,6 @@
 package com.sazon.nutricion.repositories;
 
-import com.sazon.nutricion.models.InformaciónNutricional;
+import com.example.NutreAppBack2.models.nutricion.InformacionNutricional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -9,11 +9,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface IInformaciónNutricionalRepositorio extends JpaRepository<InformaciónNutricional, UUID> {
+public interface IInformaciónNutricionalRepositorio extends JpaRepository<InformacionNutricional, UUID> {
 
-    Optional<InformaciónNutricional> findByIdProducto(UUID idProducto);
+    Optional<InformacionNutricional> findByIdProducto(UUID idProducto);
 
-    List<InformaciónNutricional> findByCaloríasLessThanEqual(Double calorías);
+    List<InformacionNutricional> findByCaloríasLessThanEqual(Double calorías);
 
-    List<InformaciónNutricional> findByProteínasGGreaterThanEqual(Double gramos);
+    List<InformacionNutricional> findByProteínasGGreaterThanEqual(Double gramos);
 }
